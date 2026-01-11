@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Telegram Bot Sender</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🤖 Telegram Bot Sender</h1>
+            <p>Отправка сообщений через Telegram бота</p>
+        </header>
+
+        <main>
+            <form id="sendForm" class="form-card">
+                <div class="form-group">
+                    <label for="chatId">📱 ID чата или имя пользователя:</label>
+                    <input 
+                        type="text" 
+                        id="chatId" 
+                        name="chatId" 
+                        placeholder="@username или 123456789"
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="botToken">🔑 Токен Telegram бота:</label>
+                    <input 
+                        type="password" 
+                        id="botToken" 
+                        name="botToken" 
+                        placeholder="1234567890:ABCdefGHIjklMNOpqrsTUVwxyz"
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="message">💬 Сообщение:</label>
+                    <textarea 
+                        id="message" 
+                        name="message" 
+                        placeholder="Введите ваше сообщение здесь..."
+                        rows="4"
+                        required
+                    ></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label for="count">🔢 Количество раз:</label>
+                    <input 
+                        type="number" 
+                        id="count" 
+                        name="count" 
+                        min="1" 
+                        max="100" 
+                        value="1"
+                        required
+                    >
+                </div>
+
+                <button type="submit" class="submit-btn">
+                    <span class="btn-text">Отправить сообщения</span>
+                    <span class="btn-loading" style="display: none;">Отправка...</span>
+                </button>
+            </form>
+
+            <div id="result" class="result-card" style="display: none;">
+                <h3>Результаты отправки:</h3>
+                <div id="resultContent"></div>
+            </div>
+        </main>
+
+        <footer>
+            <p>⚠️ Внимание: Храните токен бота в безопасности!</p>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
